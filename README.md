@@ -1,4 +1,4 @@
-# System Monitor v0.1.0
+# System Monitor v0.2.0
 
 Moderný lokálny monitor systému pre Windows 10/11 x64. Tauri 2, React, TypeScript, Rust. Slovenčina / English.
 
@@ -15,13 +15,15 @@ npm run tauri dev
 
 Local test installer (updater disabled): `npm run tauri build -- --bundles nsis`. Browser-only preview: `npm run dev` (no fake hardware data). Native metrics only in Tauri. Actual native Windows build must be verified via CI or on Windows.
 
+For a CI test installer, open the successful run under [Actions](https://github.com/Freebackkk/system-monitor/actions), then download its Windows test artifact and extract the EXE. These unsigned builds are for manual testing, not automatic updates or production releases.
+
 ## First signed release (one-time setup)
 
-Create public `Freebackkk/system-monitor`, initialize main, allow Actions, and push project. Generate signing keys on your trusted computer, outside the repo:
+The public `Freebackkk/system-monitor` repository is already initialized. When ready, generate signing keys on your trusted computer, outside the repo:
 
 ```powershell
-npm ci
-npm run tauri signer generate -- -w "$env:USERPROFILE\system-monitor-signing.key"
+npm.cmd ci
+npm.cmd run tauri signer generate -- -w "$env:USERPROFILE\system-monitor-signing.key"
 ```
 
 Keep the private key and its password safely backed up. DO NOT post them in chat or commit them. In GitHub repo Settings → Secrets and variables → Actions:
@@ -31,10 +33,10 @@ Keep the private key and its password safely backed up. DO NOT post them in chat
 
 Allow GitHub Actions to create releases. Update signatures are not Windows Authenticode signatures: Windows SmartScreen may still warn on unsigned installers. Do not bypass untrusted software warnings.
 
-After CI passes and you approve release, ensure version 0.1.0 is on main, then:
+After CI passes and you approve release, ensure your chosen version is on main, then create its matching tag (example for 0.2.0):
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 Workflow builds NSIS x64 for current user and creates a draft. It validates latest.json before publishing stable release. Download the first installer from Releases and install. The release includes the trusted updater public key and endpoint; a local unsigned development installer does NOT auto-update.
@@ -49,6 +51,6 @@ Workflow builds NSIS x64 for current user and creates a draft. It validates late
 
 ## Current limitations
 
-CPU/RAM only. GPU/disk/network/temperature/long-term logging not implemented. History is session-local. No Windows native tests have yet run in this workspace; GitHub workflow will perform Windows compile/build. First public release needs signing-key setup and manual smoke test. Keep repository public for the unauthenticated release endpoint. Private repo requires a separate public update distribution endpoint.
+CPU and RAM monitoring includes total and per-core CPU usage, frequency, core counts, available memory and swap. GPU/disk/network/temperature/long-term logging are not implemented. History is session-local. The initial Windows CI build passed, but real hardware readings and the installer still need a Windows smoke test. The first signed public release needs signing-key setup. Keep the repository public for the unauthenticated release endpoint; a private repository requires a separate public update distribution endpoint.
 
 No external metrics telemetry. License not yet selected; public visibility is not an open-source license.
