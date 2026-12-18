@@ -99,7 +99,7 @@ const copy = {
     readError: "Meranie zlyhalo. Ďalší pokus prebehne automaticky.",
     aboutText:
       "Lokálny monitor systému pre Windows. Údaje z počítača sa neposielajú na server.",
-    releaseText: "Verzia 0.3.0 – monitoring grafických adaptérov.",
+    releaseText: "Verzia 0.3.1 – oprava spustenia a monitoring GPU.",
     updateText:
       "Automatická kontrola pri štarte, každých 30 minút a po obnovení pripojenia. Aktualizácia musí mať platný podpis.",
     noHistory: "Čakám na merania",
@@ -155,7 +155,7 @@ const copy = {
     readError: "Sampling failed. Retrying automatically.",
     aboutText:
       "Local system monitor for Windows. Computer metrics are not sent to a server.",
-    releaseText: "Version 0.3.0 – graphics adapter monitoring.",
+    releaseText: "Version 0.3.1 – startup fix and GPU monitoring.",
     updateText:
       "Checks at launch, every 30 minutes and when connectivity returns. Updates must be signed.",
     noHistory: "Waiting for readings",
@@ -225,7 +225,7 @@ export default function App() {
     ram: [],
   });
   const [samplingError, setSamplingError] = useState(false);
-  const [version, setVersion] = useState("0.3.0");
+  const [version, setVersion] = useState("0.3.1");
   const [status, setStatus] = useState<UpdateStatus>(
     updaterEnabled ? "idle" : "disabled",
   );

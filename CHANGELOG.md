@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+- Fixed registration of the native updater in unsigned builds without release configuration.
+- Added local startup diagnostics and a Windows CI startup smoke test.
+
 ## 0.3.0
 - Added hardware graphics adapter enumeration with DXGI and vendor identification.
 - Added per-adapter GPU utilization using the busiest engine, and dedicated/shared graphics memory through Windows WMI performance counters.
