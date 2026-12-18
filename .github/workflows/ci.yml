@@ -22,6 +22,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: cargo check --manifest-path src-tauri/Cargo.toml
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
       - run: npm run tauri build -- --bundles nsis
       - name: Upload unsigned test installer
         uses: actions/upload-artifact@v4

@@ -1,6 +1,8 @@
+import GpuPanel from "./GpuPanel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
+  CircuitBoard,
   Cpu,
   MemoryStick,
   LayoutDashboard,
@@ -19,7 +21,7 @@ import type { Update } from "@tauri-apps/plugin-updater";
 
 type Lang = "sk" | "en";
 type Mode = "auto" | "manual" | "off";
-type Page = "overview" | "settings" | "updates" | "about";
+type Page = "overview" | "gpu" | "settings" | "updates" | "about";
 type Snapshot = {
   cpuPercent: number;
   cpuFrequencyMhz: number;
@@ -50,6 +52,8 @@ const updaterEnabled =
 const copy = {
   sk: {
     overview: "Prehľad",
+    gpu: "Grafická karta",
+    gpuSubtitle: "Vyťaženie a pamäť grafických adaptérov",
     settings: "Nastavenia",
     updates: "Aktualizácie",
     about: "O aplikácii",
@@ -95,7 +99,7 @@ const copy = {
     readError: "Meranie zlyhalo. Ďalší pokus prebehne automaticky.",
     aboutText:
       "Lokálny monitor systému pre Windows. Údaje z počítača sa neposielajú na server.",
-    releaseText: "Verzia 0.2.0 – rozšírený CPU a RAM monitoring.",
+    releaseText: "Verzia 0.3.0 – monitoring grafických adaptérov.",
     updateText:
       "Automatická kontrola pri štarte, každých 30 minút a po obnovení pripojenia. Aktualizácia musí mať platný podpis.",
     noHistory: "Čakám na merania",
@@ -105,6 +109,8 @@ const copy = {
   },
   en: {
     overview: "Overview",
+    gpu: "Graphics",
+    gpuSubtitle: "Graphics adapter utilization and memory",
     settings: "Settings",
     updates: "Updates",
     about: "About",
@@ -149,7 +155,7 @@ const copy = {
     readError: "Sampling failed. Retrying automatically.",
     aboutText:
       "Local system monitor for Windows. Computer metrics are not sent to a server.",
-    releaseText: "Version 0.2.0 – extended CPU and memory monitoring.",
+    releaseText: "Version 0.3.0 – graphics adapter monitoring.",
     updateText:
       "Checks at launch, every 30 minutes and when connectivity returns. Updates must be signed.",
     noHistory: "Waiting for readings",
@@ -219,7 +225,7 @@ export default function App() {
     ram: [],
   });
   const [samplingError, setSamplingError] = useState(false);
-  const [version, setVersion] = useState("0.2.0");
+  const [version, setVersion] = useState("0.3.0");
   const [status, setStatus] = useState<UpdateStatus>(
     updaterEnabled ? "idle" : "disabled",
   );
@@ -373,6 +379,7 @@ export default function App() {
   const live = native && !!snapshot && !samplingError;
   const nav = [
     { id: "overview", icon: LayoutDashboard },
+    { id: "gpu", icon: CircuitBoard },
     { id: "settings", icon: Settings },
     { id: "updates", icon: RefreshCw },
     { id: "about", icon: Info },
@@ -417,6 +424,8 @@ export default function App() {
             <p>
               {page === "overview"
                 ? t.subtitle
+                : page === "gpu"
+                  ? t.gpuSubtitle
                 : page === "updates"
                   ? t.updateText
                   : page === "about"
@@ -531,6 +540,7 @@ export default function App() {
                 </div>
               </article>
             </section>
+            <GpuPanel lang={lang} native={native} compact />
             <section className="panel">
               <div className="panel-title">
                 <h2>{t.perCore}</h2>
@@ -605,6 +615,7 @@ export default function App() {
             </section>
           </>
         )}
+        {page === "gpu" && <GpuPanel lang={lang} native={native} />}
         {page === "settings" && (
           <section className="panel settings">
             <h2>{t.settings}</h2>
