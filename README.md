@@ -1,4 +1,4 @@
-# System Monitor v0.1.0
+# System Monitor v0.2.0
 
 Moderný lokálny monitor systému pre Windows 10/11 x64. Tauri 2, React, TypeScript, Rust. Slovenčina / English.
 
@@ -49,6 +49,6 @@ Workflow builds NSIS x64 for current user and creates a draft. It validates late
 
 ## Current limitations
 
-CPU/RAM only. GPU/disk/network/temperature/long-term logging not implemented. History is session-local. No Windows native tests have yet run in this workspace; GitHub workflow will perform Windows compile/build. First public release needs signing-key setup and manual smoke test. Keep repository public for the unauthenticated release endpoint. Private repo requires a separate public update distribution endpoint.
+CPU and RAM monitoring includes total and per-core CPU usage, frequency, core counts, available memory and swap. GPU/disk/network/temperature/long-term logging are not implemented. History is session-local. The initial Windows CI build passed, but real hardware readings and the installer still need a Windows smoke test. The first signed public release needs signing-key setup. Keep the repository public for the unauthenticated release endpoint; a private repository requires a separate public update distribution endpoint.
 
 No external metrics telemetry. License not yet selected; public visibility is not an open-source license.
