@@ -1,8 +1,10 @@
+import StoragePanel from "./StoragePanel";
 import GpuPanel from "./GpuPanel";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
   CircuitBoard,
+  HardDrive,
   Cpu,
   MemoryStick,
   LayoutDashboard,
@@ -21,7 +23,7 @@ import type { Update } from "@tauri-apps/plugin-updater";
 
 type Lang = "sk" | "en";
 type Mode = "auto" | "manual" | "off";
-type Page = "overview" | "gpu" | "settings" | "updates" | "about";
+type Page = "overview" | "gpu" | "storage" | "settings" | "updates" | "about";
 type Snapshot = {
   cpuPercent: number;
   cpuFrequencyMhz: number;
@@ -53,6 +55,8 @@ const copy = {
   sk: {
     overview: "Prehľad",
     gpu: "Grafická karta",
+    storage: "Disky",
+    storageSubtitle: "Kapacita a aktuálny prenos diskových jednotiek",
     gpuSubtitle: "Vyťaženie a pamäť grafických adaptérov",
     settings: "Nastavenia",
     updates: "Aktualizácie",
@@ -99,7 +103,7 @@ const copy = {
     readError: "Meranie zlyhalo. Ďalší pokus prebehne automaticky.",
     aboutText:
       "Lokálny monitor systému pre Windows. Údaje z počítača sa neposielajú na server.",
-    releaseText: "Verzia 0.3.1 – oprava spustenia a monitoring GPU.",
+    releaseText: "Verzia 0.4.0 – monitorovanie diskových jednotiek.",
     updateText:
       "Automatická kontrola pri štarte, každých 30 minút a po obnovení pripojenia. Aktualizácia musí mať platný podpis.",
     noHistory: "Čakám na merania",
@@ -110,6 +114,8 @@ const copy = {
   en: {
     overview: "Overview",
     gpu: "Graphics",
+    storage: "Storage",
+    storageSubtitle: "Storage capacity and live transfer rates",
     gpuSubtitle: "Graphics adapter utilization and memory",
     settings: "Settings",
     updates: "Updates",
@@ -155,7 +161,7 @@ const copy = {
     readError: "Sampling failed. Retrying automatically.",
     aboutText:
       "Local system monitor for Windows. Computer metrics are not sent to a server.",
-    releaseText: "Version 0.3.1 – startup fix and GPU monitoring.",
+    releaseText: "Version 0.4.0 – storage volume monitoring.",
     updateText:
       "Checks at launch, every 30 minutes and when connectivity returns. Updates must be signed.",
     noHistory: "Waiting for readings",
@@ -225,7 +231,7 @@ export default function App() {
     ram: [],
   });
   const [samplingError, setSamplingError] = useState(false);
-  const [version, setVersion] = useState("0.3.1");
+  const [version, setVersion] = useState("0.4.0");
   const [status, setStatus] = useState<UpdateStatus>(
     updaterEnabled ? "idle" : "disabled",
   );
@@ -380,6 +386,7 @@ export default function App() {
   const nav = [
     { id: "overview", icon: LayoutDashboard },
     { id: "gpu", icon: CircuitBoard },
+    { id: "storage", icon: HardDrive },
     { id: "settings", icon: Settings },
     { id: "updates", icon: RefreshCw },
     { id: "about", icon: Info },
@@ -426,6 +433,8 @@ export default function App() {
                 ? t.subtitle
                 : page === "gpu"
                   ? t.gpuSubtitle
+                : page === "storage"
+                  ? t.storageSubtitle
                 : page === "updates"
                   ? t.updateText
                   : page === "about"
@@ -541,6 +550,7 @@ export default function App() {
               </article>
             </section>
             <GpuPanel lang={lang} native={native} compact />
+            <StoragePanel lang={lang} native={native} compact />
             <section className="panel">
               <div className="panel-title">
                 <h2>{t.perCore}</h2>
@@ -616,6 +626,7 @@ export default function App() {
           </>
         )}
         {page === "gpu" && <GpuPanel lang={lang} native={native} />}
+        {page === "storage" && <StoragePanel lang={lang} native={native} />}
         {page === "settings" && (
           <section className="panel settings">
             <h2>{t.settings}</h2>

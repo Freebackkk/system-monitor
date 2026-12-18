@@ -1,4 +1,5 @@
 mod gpu;
+mod storage;
 
 use serde::Serialize;
 use std::sync::Mutex;
@@ -85,7 +86,8 @@ pub fn run() {
     let builder = tauri::Builder::default()
         .manage(Monitor(Mutex::new(system)))
         .manage(gpu::GpuMonitor::new())
-        .invoke_handler(tauri::generate_handler![snapshot, gpu::gpu_snapshot]);
+        .manage(storage::StorageMonitor::new())
+        .invoke_handler(tauri::generate_handler![snapshot, gpu::gpu_snapshot, storage::storage_snapshot]);
     let builder = if updater_configured {
         builder.plugin(tauri_plugin_updater::Builder::new().build())
     } else {

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+- Added local and removable Windows logical volume detection, capacity, free/used space and file system.
+- Added read/write throughput and active time from Windows performance counters, per-volume transfer history, high-usage capacity warning, dashboard cards and bilingual Storage page.
+- Added tests for exact drive matching, missing counters and invalid capacity/activity.
+- Physical device identification and SMART are pending.
+
 ## 0.3.1
 - Fixed registration of the native updater in unsigned builds without release configuration.
 - Added local startup diagnostics and a Windows CI startup smoke test.
