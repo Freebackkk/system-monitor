@@ -1,4 +1,4 @@
-# System Monitor v0.2.0
+# System Monitor v0.4.0
 
 Moderný lokálny monitor systému pre Windows 10/11 x64. Tauri 2, React, TypeScript, Rust. Slovenčina / English.
 
@@ -51,6 +51,10 @@ Workflow builds NSIS x64 for current user and creates a draft. It validates late
 
 ## Current limitations
 
-CPU and RAM monitoring includes total and per-core CPU usage, frequency, core counts, available memory and swap. GPU/disk/network/temperature/long-term logging are not implemented. History is session-local. The initial Windows CI build passed, but real hardware readings and the installer still need a Windows smoke test. The first signed public release needs signing-key setup. Keep the repository public for the unauthenticated release endpoint; a private repository requires a separate public update distribution endpoint.
+CPU and RAM monitoring includes total and per-core CPU usage, frequency, core counts, available memory and swap. GPU monitoring enumerates hardware adapters through DXGI and reads WMI GPU performance counters: busiest-engine utilization, dedicated and shared memory usage and capacity. The GPU worker samples independently about every 3 seconds, supports multiple GPUs by adapter LUID, and reports unavailable counters rather than synthetic measurements. Storage reports local and removable logical volumes (drive letters), capacity, used/free space, file system, per-volume read/write rates and active time from Windows WMI, with short transfer history. Physical drive models, SSD/HDD identification, SMART health, network, GPU temperature/clock speeds and long-term logging are not implemented. History is session-local. The initial Windows CI build passed, but real hardware readings and the installer still need a Windows smoke test. The first signed public release needs signing-key setup. Keep the repository public for the unauthenticated release endpoint; a private repository requires a separate public update distribution endpoint.
 
 No external metrics telemetry. License not yet selected; public visibility is not an open-source license.
+
+## Startup troubleshooting
+
+Unsigned builds do not initialize the updater plugin. If the application exits on startup, open `%LOCALAPPDATA%\System Monitor\startup.log` and inspect the local diagnostic output. No data is sent remotely.

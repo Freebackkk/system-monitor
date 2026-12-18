@@ -22,7 +22,25 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: cargo check --manifest-path src-tauri/Cargo.toml
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --lib
       - run: npm run tauri build -- --bundles nsis
+      - name: Smoke-test unsigned desktop startup
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path 'src-tauri/target/release/system-monitor.exe'
+          $p = Start-Process -FilePath $exe -PassThru
+          try {
+            Start-Sleep -Seconds 10
+            $p.Refresh()
+            $log = Join-Path $env:LOCALAPPDATA 'System Monitor/startup.log'
+            if (Test-Path $log) { Get-Content $log }
+            if ($p.HasExited) { throw "System Monitor exited during startup: $($p.ExitCode)" }
+            if (!(Test-Path $log) -or !(Select-String -Path $log -SimpleMatch 'Tauri setup completed' -Quiet)) {
+              throw "System Monitor did not reach Tauri setup"
+            }
+          } finally {
+            if (!$p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
       - name: Upload unsigned test installer
         uses: actions/upload-artifact@v4
         with:
