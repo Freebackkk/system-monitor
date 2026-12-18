@@ -1,0 +1,54 @@
+# System Monitor v0.1.0
+
+Moderný lokálny monitor systému pre Windows 10/11 x64. Tauri 2, React, TypeScript, Rust. Slovenčina / English.
+
+## Vývoj / Development
+
+Windows prerequisites: Node.js 24 LTS, Rust stable (MSVC), Visual Studio Build Tools with Desktop development with C++, WebView2 Runtime. See [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+
+```powershell
+npm ci
+npm test
+npm run build
+npm run tauri dev
+```
+
+Local test installer (updater disabled): `npm run tauri build -- --bundles nsis`. Browser-only preview: `npm run dev` (no fake hardware data). Native metrics only in Tauri. Actual native Windows build must be verified via CI or on Windows.
+
+## First signed release (one-time setup)
+
+Create public `Freebackkk/system-monitor`, initialize main, allow Actions, and push project. Generate signing keys on your trusted computer, outside the repo:
+
+```powershell
+npm ci
+npm run tauri signer generate -- -w "$env:USERPROFILE\system-monitor-signing.key"
+```
+
+Keep the private key and its password safely backed up. DO NOT post them in chat or commit them. In GitHub repo Settings → Secrets and variables → Actions:
+- Variable: `TAURI_UPDATER_PUBLIC_KEY` = complete contents of generated .pub file.
+- Secret: `TAURI_SIGNING_PRIVATE_KEY` = complete contents of private key file.
+- Secret: `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` = key password (if set).
+
+Allow GitHub Actions to create releases. Update signatures are not Windows Authenticode signatures: Windows SmartScreen may still warn on unsigned installers. Do not bypass untrusted software warnings.
+
+After CI passes and you approve release, ensure version 0.1.0 is on main, then:
+```powershell
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Workflow builds NSIS x64 for current user and creates a draft. It validates latest.json before publishing stable release. Download the first installer from Releases and install. The release includes the trusted updater public key and endpoint; a local unsigned development installer does NOT auto-update.
+
+## Future releases
+
+1. Change version in package.json / package-lock.json / src-tauri/Cargo.toml / tauri.conf.json. Update CHANGELOG.md.
+2. Merge reviewed code into main after CI passes.
+3. Tag matching stable version, e.g. v0.1.1, push tag. Workflow signs and publishes.
+4. App checks at launch, every 30 minutes and when connectivity returns. Default auto-install with passive installer. Manual confirmation mode available; off disables automatic polling but manual checks remain possible. Settings persist locally. A failed check is recoverable; no credentials are embedded in client. No automatic rollback or downgrade support in v0.1.0.
+5. Test installed v0.1.0 → v0.1.1 in a Windows VM. Verify settings retained, no invalid signatures accepted, network failure recoverable, new instance starts. Do not approve production distribution until smoke-tested.
+
+## Current limitations
+
+CPU/RAM only. GPU/disk/network/temperature/long-term logging not implemented. History is session-local. No Windows native tests have yet run in this workspace; GitHub workflow will perform Windows compile/build. First public release needs signing-key setup and manual smoke test. Keep repository public for the unauthenticated release endpoint. Private repo requires a separate public update distribution endpoint.
+
+No external metrics telemetry. License not yet selected; public visibility is not an open-source license.

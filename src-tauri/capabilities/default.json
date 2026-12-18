@@ -1,0 +1,1 @@
+{"$schema":"../gen/schemas/desktop-schema.json","identifier":"main","description":"The local main window may read version and invoke the signed updater; no shell or file-system privilege.","windows":["main"],"permissions":["core:default","updater:default"]}
