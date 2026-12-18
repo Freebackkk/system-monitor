@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+- Added hardware graphics adapter enumeration with DXGI and vendor identification.
+- Added per-adapter GPU utilization using the busiest engine, and dedicated/shared graphics memory through Windows WMI performance counters.
+- Added bilingual graphics page, overview cards and GPU utilization history.
+- Isolated GPU sampling from UI/CPU sampling; unavailable and stale readings are explicit.
+- Added native aggregation tests to Windows CI. GPU temperature and clock sensors remain pending.
+
 ## 0.2.0
 - Added live per-core CPU utilization and maximum reported CPU frequency.
 - Added physical and logical core counts.

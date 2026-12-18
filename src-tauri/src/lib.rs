@@ -1,3 +1,5 @@
+mod gpu;
+
 use serde::Serialize;
 use std::sync::Mutex;
 use sysinfo::System;
@@ -56,8 +58,9 @@ pub fn run() {
     system.refresh_memory();
     tauri::Builder::default()
         .manage(Monitor(Mutex::new(system)))
+        .manage(gpu::GpuMonitor::new())
         .plugin(tauri_plugin_updater::Builder::new().build())
-        .invoke_handler(tauri::generate_handler![snapshot])
+        .invoke_handler(tauri::generate_handler![snapshot, gpu::gpu_snapshot])
         .run(tauri::generate_context!())
         .expect("System Monitor failed to start");
 }
