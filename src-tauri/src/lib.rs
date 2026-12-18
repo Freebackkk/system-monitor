@@ -26,7 +26,7 @@ struct Snapshot {
 #[tauri::command]
 fn snapshot(state: State<'_, Monitor>) -> Result<Snapshot, String> {
     let mut system = state.0.lock().map_err(|_| "Monitor lock unavailable".to_string())?;
-    system.refresh_cpu_usage();
+    system.refresh_cpu_all();
     system.refresh_memory();
     Ok(Snapshot {
         cpu_percent: system.global_cpu_usage(),

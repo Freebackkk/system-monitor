@@ -15,13 +15,15 @@ npm run tauri dev
 
 Local test installer (updater disabled): `npm run tauri build -- --bundles nsis`. Browser-only preview: `npm run dev` (no fake hardware data). Native metrics only in Tauri. Actual native Windows build must be verified via CI or on Windows.
 
+For a CI test installer, open the successful run under [Actions](https://github.com/Freebackkk/system-monitor/actions), then download its Windows test artifact and extract the EXE. These unsigned builds are for manual testing, not automatic updates or production releases.
+
 ## First signed release (one-time setup)
 
-Create public `Freebackkk/system-monitor`, initialize main, allow Actions, and push project. Generate signing keys on your trusted computer, outside the repo:
+The public `Freebackkk/system-monitor` repository is already initialized. When ready, generate signing keys on your trusted computer, outside the repo:
 
 ```powershell
-npm ci
-npm run tauri signer generate -- -w "$env:USERPROFILE\system-monitor-signing.key"
+npm.cmd ci
+npm.cmd run tauri signer generate -- -w "$env:USERPROFILE\system-monitor-signing.key"
 ```
 
 Keep the private key and its password safely backed up. DO NOT post them in chat or commit them. In GitHub repo Settings → Secrets and variables → Actions:
@@ -31,10 +33,10 @@ Keep the private key and its password safely backed up. DO NOT post them in chat
 
 Allow GitHub Actions to create releases. Update signatures are not Windows Authenticode signatures: Windows SmartScreen may still warn on unsigned installers. Do not bypass untrusted software warnings.
 
-After CI passes and you approve release, ensure version 0.1.0 is on main, then:
+After CI passes and you approve release, ensure your chosen version is on main, then create its matching tag (example for 0.2.0):
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.2.0
+git push origin v0.2.0
 ```
 
 Workflow builds NSIS x64 for current user and creates a draft. It validates latest.json before publishing stable release. Download the first installer from Releases and install. The release includes the trusted updater public key and endpoint; a local unsigned development installer does NOT auto-update.

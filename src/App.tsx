@@ -97,7 +97,7 @@ const copy = {
       "Lokálny monitor systému pre Windows. Údaje z počítača sa neposielajú na server.",
     releaseText: "Verzia 0.2.0 – rozšírený CPU a RAM monitoring.",
     updateText:
-      "Automatické aktualizácie budú aktivované až po vytvorení podpisovacích kľúčov.",
+      "Automatická kontrola pri štarte, každých 30 minút a po obnovení pripojenia. Aktualizácia musí mať platný podpis.",
     noHistory: "Čakám na merania",
     seconds: "s",
     hours: "h",
@@ -151,7 +151,7 @@ const copy = {
       "Local system monitor for Windows. Computer metrics are not sent to a server.",
     releaseText: "Version 0.2.0 – extended CPU and memory monitoring.",
     updateText:
-      "Automatic updates will be enabled after signing keys are created.",
+      "Checks at launch, every 30 minutes and when connectivity returns. Updates must be signed.",
     noHistory: "Waiting for readings",
     seconds: "s",
     hours: "h",
@@ -472,7 +472,7 @@ export default function App() {
                   <div>
                     <span>{t.frequency}</span>
                     <strong>
-                      {snapshot ? snapshot.cpuFrequencyMhz + " MHz" : "—"}
+                      {snapshot?.cpuFrequencyMhz ? snapshot.cpuFrequencyMhz + " MHz" : "—"}
                     </strong>
                   </div>
                   <div>
